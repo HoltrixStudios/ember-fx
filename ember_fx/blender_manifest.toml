@@ -1,0 +1,14 @@
+schema_version = "1.0.0"
+id = "ember_fx"
+version = "1.0.0"
+name = "Ember FX"
+tagline = "One-click particles for product shots"
+maintainer = "Polyember"
+type = "add-on"
+website = "https://polyember.com"
+tags = ["Animation", "Geometry Nodes", "Render"]
+blender_version_min = "5.0.0"
+license = ["SPDX:GPL-3.0-or-later"]
+
+[build]
+paths_exclude_pattern = ["__pycache__/", "/.git/", "*.pyc", "*.blend1", "*.zip", ".DS_Store"]
