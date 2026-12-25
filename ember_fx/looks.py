@@ -13,7 +13,7 @@ LOOKS = {
     "DUST": dict(label="Dust", tip="Fine specks that hang almost still in the light", ways=("CIRCLE", "TRAIL", "BURST"), icon="OUTLINER_OB_POINTCLOUD",
         piece=.00062, power=.8, amount=3000, vary=1.0, life=4.5, fade_in=.9, fade_out=1.3, drag=2.6, grav=.015, launch=2.0, lift=.35, span=.3, air=.09, air_rate=.22, tumble=.35, sway=0,
         orbit=.07, rise=.012, band=1.25, thin=.5, mixing=True, colors=((.95, .85, .70), (1, .93, .82), (.80, .69, .55)),
-        BURST=dict(amount=1800), TRAIL=dict(amount=5500, fade_in=.12)),
+        BURST=dict(amount=1800, fade_in=.12), TRAIL=dict(amount=5500, fade_in=.12)),
     "SMOKE": dict(label="Smoke", tip="Soft smoke that spreads and thins out", ways=("CIRCLE", "TRAIL", "BURST"), icon="OUTLINER_OB_VOLUME",
         piece=.026, power=1, amount=28, vary=.35, life=3.2, fade_in=.7, fade_out=1.8, drag=2.4, grav=-.06, launch=1.9, lift=.22, span=.2, air=.08, air_rate=.35, tumble=.25, sway=0,
         orbit=.32, rise=.05, band=.55, thin=.5, grow=.8, soft=True, mixing=True, colors=((.95, .96, .98), (.70, .72, .77), (.95, .95, .96)),
