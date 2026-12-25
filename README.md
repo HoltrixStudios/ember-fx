@@ -43,3 +43,11 @@ Our other add-ons are at https://polyember.com.
 ## Pictures
 
 ![Ember FX](images/ember_fx_02.jpg)
+
+![Ember FX](images/ember_fx_03.jpg)
+
+![Ember FX](images/ember_fx_04.jpg)
+
+![Ember FX](images/ember_fx_05.jpg)
+
+![Ember FX](images/ember_fx_06.jpg)
