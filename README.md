@@ -51,3 +51,7 @@ Our other add-ons are at https://polyember.com.
 ![Ember FX](images/ember_fx_05.jpg)
 
 ![Ember FX](images/ember_fx_06.jpg)
+
+![Ember FX](images/ember_fx_07.jpg)
+
+![Ember FX](images/ember_fx_08.jpg)
