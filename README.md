@@ -34,7 +34,7 @@ The effect fits itself to the size of the product, so it works on something as s
 
 ## Good to know
 
-Needs Blender 5.0 or newer. Your renders and animations are yours to sell. License: GPL 3.0 or later.
+Needs Blender 4.2 or newer. Your renders and animations are yours to sell. License: GPL 3.0 or later.
 
 If something doesn't work, write to hello@polyember.com.
 

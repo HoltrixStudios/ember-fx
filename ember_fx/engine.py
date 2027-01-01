@@ -118,6 +118,17 @@ def grid(g, size, most):
     return g.one("GeometryNodeMeshGrid", {"Size X": size.x, "Size Y": size.y, "Vertices X": g.floor(size.x / cell) + 2, "Vertices Y": g.floor(size.y / cell) + 2}), cell
 
 
+def highest(g, geo, v, island, most):
+    """The highest v of each island. most: no v is above it."""
+    if hasattr(bpy.types, "GeometryNodeFieldMinAndMax"):
+        return g.out(g.node("GeometryNodeFieldMinAndMax", {"Value": v, "Group ID": island}, data_type="FLOAT", domain="POINT"), "Max")
+    # Blender 4.2: each island becomes a line of points, as high up as their v. The one nearest to the top of the line is the highest
+    line = island * (most * 2.0)
+    pts = g.one("GeometryNodeMeshToPoints", {"Mesh": geo, "Position": g.vec(line, v, 0.0)}, mode="VERTICES")
+    near = g.one("GeometryNodeSampleNearest", {"Geometry": pts, "Sample Position": g.vec(line, most, 0.0)}, domain="POINT")
+    return g.one("GeometryNodeSampleIndex", {"Geometry": pts, "Value": g.one("GeometryNodeInputPosition"), "Index": near}, data_type="FLOAT_VECTOR", domain="POINT").y
+
+
 def dressed(g, geo, uv, full):
     # edges left without a face at the ends of the sheet: no render shows them, but the viewport draws them as black dashes
     for domain, of in (("EDGE", "GeometryNodeInputMeshEdgeNeighbors"), ("POINT", "GeometryNodeInputMeshVertexNeighbors")):
@@ -167,9 +178,9 @@ def top_steps(g, i):
     away = (g.out(near, "Position") - p) * g.vec(1.0, 1.0, 0.0)
     away = g.switch(d > cell * .3, g.vec(0.0, 0.0, 0.0), g.norm(away))
     away = g.norm(g.one("GeometryNodeBlurAttribute", {"Value": away, "Iterations": 14}, data_type="FLOAT_VECTOR"))
-    most = g.node("GeometryNodeFieldMinAndMax", {"Value": g.min(d, D * .5), "Group ID": c["island"]}, data_type="FLOAT", domain="POINT")
-    held = g.node("GeometryNodeFieldMinAndMax", {"Value": c["lean"] * 1.0, "Group ID": c["island"]}, data_type="FLOAT", domain="POINT")
-    geo, more = g.capture(geo, d=d, out=away, half=g.out(most, "Max"), held=g.out(held, "Max"))
+    half = highest(g, geo, g.min(d, D * .5), c["island"], D * .5)
+    held = highest(g, geo, c["lean"] * 1.0, c["island"], 1.0)
+    geo, more = g.capture(geo, d=d, out=away, half=half, held=held)
     c = dict(c, **more)
     d, q = c["d"], p / D + i["Seed"] * 3.7
     high_ = g.min(T * 1.7, c["half"] * .36)          # a narrow ledge holds less
@@ -990,9 +1001,9 @@ def product_trees(name, objects, primary):
     n = g.node("GeometryNodeObjectInfo", {"Object": primary}, transform_space="RELATIVE")
     own = g.one("FunctionNodeCombineTransform", {"Translation": g.out(n, "Location"), "Rotation": g.out(n, "Rotation")})
     tree = shared("still", VERSION, (("Product", "x"), ("Part", "x"), ("Fine", "f"), ("Near", "f")), (("Place", "x"),), still_steps)
-    done = []
+    done, old = [], "mode" in bpy.types.GeometryNodeTransform.bl_rna.properties          # before Blender 5.0 the mode is no input
     for geo, place, fine in parts:
-        t = g.node("GeometryNodeTransform", {"Geometry": geo, "Mode": "Matrix"})
+        t = g.node("GeometryNodeTransform", {"Geometry": geo}, mode="MATRIX") if old else g.node("GeometryNodeTransform", {"Geometry": geo, "Mode": "Matrix"})
         g.put(g.find(t.inputs, "Transform"), g.one("GeometryNodeGroup", {"Product": own, "Part": place, "Fine": fine, "Near": near}, node_tree=tree))
         done.append(g.one("GeometryNodeRealizeInstances", {0: g.out(t)}))
     geo = g.one("GeometryNodeSeparateComponents", {0: g.join(*done)}, "Mesh")

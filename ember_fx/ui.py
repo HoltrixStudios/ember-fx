@@ -297,7 +297,7 @@ class EMBERFX_PT_end(Side, bpy.types.Panel):
     bl_options = {"HIDE_HEADER"}
 
     def draw(self, context):
-        self.layout.operator("wm.url_open", text="More add-ons", icon="URL", emboss=False).url = "https://polyember.com"
+        self.layout.operator("wm.url_open", text="More add-ons", icon="URL").url = "https://polyember.com/?s=addon-ember_fx-site#addons"
 
 
 CLASSES = (EMBERFX_PG_choice, EMBERFX_OT_apply, EMBERFX_OT_remove, EMBERFX_OT_remove_all, EMBERFX_OT_show, EMBERFX_OT_reset, EMBERFX_OT_refresh, EMBERFX_OT_follow, EMBERFX_OT_floor, EMBERFX_PT_main, EMBERFX_PT_more, EMBERFX_PT_end)
