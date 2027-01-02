@@ -3,7 +3,7 @@
 import bpy
 from . import core, ui
 
-HANDLERS = (("depsgraph_update_post", core.on_edit), ("save_pre", core.on_save), ("undo_pre", core.on_undo), ("redo_pre", core.on_undo), ("undo_post", core.on_undo), ("redo_post", core.on_undo))
+HANDLERS = (("depsgraph_update_post", core.on_edit), ("load_post", core.on_load), ("save_pre", core.on_save), ("undo_pre", core.on_undo), ("redo_pre", core.on_undo), ("undo_post", core.on_undo), ("redo_post", core.on_undo))
 
 
 def register():

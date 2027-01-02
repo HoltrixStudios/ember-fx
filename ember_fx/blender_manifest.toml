@@ -1,6 +1,6 @@
 schema_version = "1.0.0"
 id = "ember_fx"
-version = "1.0.1"
+version = "1.0.2"
 name = "Ember FX"
 tagline = "One-click particles for product shots"
 maintainer = "Polyember"

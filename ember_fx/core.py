@@ -581,6 +581,12 @@ def on_undo(*_):
 
 
 @bpy.app.handlers.persistent
+def on_load(*_):
+    """Blender drops the waiting timer when it opens a file."""
+    on_undo()
+
+
+@bpy.app.handlers.persistent
 def on_save(*_):
     """What is saved is always up to date."""
     if not bpy.app.background and _wait["due"]:
